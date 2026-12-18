@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+{% block title %}{{ post.title }} · MonBlog{% endblock %}
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-lg-8">
+    <article class="panel">
+      {% if post.is_featured %}<div class="mb-2"><span class="badge-featured">À LA UNE</span></div>{% endif %}
+      <h1 class="h2 fw-bold">{{ post.title }}</h1>
+      <div class="meta mb-4">
+        <span class="avatar">{{ post.author.name|slice:":1" }}</span>
+        <span>{{ post.author.name }} · {{ post.created_at|date:"d M Y à H:i" }}</span>
+      </div>
+      {% if post.image %}<img src="{{ post.image.url }}" alt="{{ post.title }}" class="img-fluid rounded-3 mb-4">{% endif %}
+      <div class="lh-lg" style="white-space: pre-line;">{{ post.content }}</div>
+      <a href="{% url 'blog_list' %}" class="btn btn-outline-secondary btn-pill mt-4">← Retour aux articles</a>
+    </article>
+  </div>
+</div>
+{% endblock %}

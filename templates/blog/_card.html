@@ -1,0 +1,23 @@
+<article class="post-card">
+  {% if post.image %}
+    <img src="{{ post.image.url }}" class="post-cover" alt="{{ post.title }}">
+  {% else %}
+    <div class="post-placeholder">{{ post.title|slice:":1"|upper }}</div>
+  {% endif %}
+  <div class="p-3 d-flex flex-column flex-grow-1">
+    {% if post.is_featured %}<div class="mb-2"><span class="badge-featured">À LA UNE</span></div>{% endif %}
+    <h2 class="h5 fw-bold mb-2"><a href="{% url 'blog_detail' post.pk %}" class="text-dark text-decoration-none">{{ post.title }}</a></h2>
+    <p class="text-secondary small flex-grow-1">{{ post.content|truncatewords:20 }}</p>
+    <div class="meta mt-2">
+      <span class="avatar">{{ post.author.name|slice:":1" }}</span>
+      <span>{{ post.author.name }} · {{ post.created_at|date:"d M Y" }}</span>
+    </div>
+  </div>
+  <div class="px-3 pb-3 d-flex gap-2">
+    <a href="{% url 'blog_detail' post.pk %}" class="btn btn-brand btn-sm">Lire</a>
+    {% if user.is_authenticated and post.author.user == user %}
+      <a href="{% url 'blog_update' post.pk %}" class="btn btn-outline-secondary btn-sm btn-pill">Modifier</a>
+      <a href="{% url 'blog_delete' post.pk %}" class="btn btn-outline-danger btn-sm btn-pill">Supprimer</a>
+    {% endif %}
+  </div>
+</article>

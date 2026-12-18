@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h1 class="h4 fw-bold mb-0">Derniers articles</h1>
+  <a href="{% url 'blog_list' %}" class="btn btn-outline-secondary btn-sm btn-pill">Tous les articles</a>
+</div>
+<div class="row g-4">
+{% for post in posts %}
+  <div class="col-md-6 col-lg-4">{% include 'blog/_card.html' %}</div>
+{% empty %}
+  <div class="panel text-center text-muted w-100">Aucun article pour le moment.</div>
+{% endfor %}
+</div>
+{% endblock %}
